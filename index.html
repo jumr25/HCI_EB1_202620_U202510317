@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarketPlace Conecta</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra de Navegación Principal (30% Azul Marino + 10% Naranja para resaltar texto) -->
+  <header class="navbar">
+    <div class="container navbar-content">
+      <div class="brand">
+        <span class="brand-icon">◈</span>
+        <h1>MarketPlace <span class="text-orange">Conecta</span></h1>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Escenarios de la aplicación">
+        <button class="nav-btn active" data-target="escenario-1">
+          1. Producto y Reseñas
+        </button>
+        <button class="nav-btn" data-target="escenario-2">
+          2. Carrito <span id="cart-badge" class="badge-orange">2</span>
+        </button>
+        <button class="nav-btn" data-target="escenario-3">
+          3. Gestión de Stock
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- =========================================================
+         ESCENARIO 1: BÚSQUEDA, PRODUCTO, PRECIO, INFO Y RESEÑAS
+    ========================================================== -->
+    <section id="escenario-1" class="scenario active">
+      <!-- Barra de búsqueda -->
+      <div class="search-section">
+        <div class="search-bar">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Buscar productos en MarketPlace Conecta (ej. Audífonos, Teclado, Monitor)..."
+            autocomplete="off"
+          />
+          <button id="clear-search" class="btn-clear" title="Limpiar búsqueda">✕</button>
+        </div>
+        <div id="search-results" class="search-pills"></div>
+      </div>
+
+      <!-- Detalle del Producto -->
+      <div class="product-layout">
+        <div class="card product-visual-card">
+          <span id="product-category" class="tag-navy">Categoría</span>
+          <div id="product-illustration" class="product-illustration"></div>
+          <p class="stock-indicator">
+            Disponibilidad: <strong id="product-stock-label" class="text-orange">0 unidades</strong>
+          </p>
+        </div>
+
+        <div class="card product-info-card">
+          <h2 id="product-title" class="navy-title">Nombre del Producto</h2>
+
+          <!-- Calificación numérica con estrellas a primera vista -->
+          <div class="rating-summary">
+            <span id="rating-number" class="rating-score text-orange">0.0</span>
+            <div id="rating-stars-top" class="stars-display" aria-label="Calificación promedio"></div>
+            <span id="rating-count" class="rating-count">(0 reseñas)</span>
+          </div>
+
+          <div class="price-box">
+            <span class="price-label">Precio actual:</span>
+            <span id="product-price" class="product-price text-orange">$0.00</span>
+          </div>
+
+          <p id="product-description" class="product-description"></p>
+
+          <ul id="product-specs" class="product-specs"></ul>
+
+          <div class="product-actions">
+            <button id="btn-add-to-cart" class="btn-navy">
+              Agregar al Carrito
+            </button>
+            <span id="add-feedback" class="feedback-text text-orange"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sección de Reseñas y Formulario para Agregar Comentarios -->
+      <div class="reviews-layout">
+        <div class="card">
+          <h3 class="section-subtitle">Opiniones de Compradores</h3>
+          <div id="reviews-list" class="reviews-list"></div>
+        </div>
+
+        <div class="card review-form-card">
+          <h3 class="section-subtitle">Agregar un <span class="text-orange">Comentario</span></h3>
+          <form id="review-form" class="review-form">
+            <label for="reviewer-name">Tu nombre</label>
+            <input type="text" id="reviewer-name" placeholder="Ej. Camila Torres" required />
+
+            <label>Calificación</label>
+            <div class="star-selector" id="star-selector">
+              <button type="button" data-value="1" class="star-btn active">★</button>
+              <button type="button" data-value="2" class="star-btn active">★</button>
+              <button type="button" data-value="3" class="star-btn active">★</button>
+              <button type="button" data-value="4" class="star-btn active">★</button>
+              <button type="button" data-value="5" class="star-btn active">★</button>
+            </div>
+
+            <label for="review-comment">Comentario</label>
+            <textarea id="review-comment" rows="3" placeholder="Comparte tu experiencia con este producto..." required></textarea>
+
+            <button type="submit" class="btn-navy">Publicar Reseña</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ESCENARIO 2: CARRITO DE COMPRAS Y CONTINUAR COMPRA
+    ========================================================== -->
+    <section id="escenario-2" class="scenario">
+      <div class="section-header">
+        <h2>Carrito de <span class="text-orange">Compras</span></h2>
+        <p>Revisa tus artículos seleccionados antes de finalizar el pedido.</p>
+      </div>
+
+      <div class="cart-layout">
+        <div class="card cart-items-card">
+          <div id="cart-items-container" class="cart-items-list"></div>
+        </div>
+
+        <aside class="navy-panel cart-summary-panel">
+          <h3>Resumen del <span class="text-orange">Pedido</span></h3>
+          <div class="summary-row">
+            <span>Productos seleccionados:</span>
+            <strong id="summary-count">0</strong>
+          </div>
+          <div class="summary-row">
+            <span>Subtotal:</span>
+            <strong id="summary-subtotal">$0.00</strong>
+          </div>
+          <div class="summary-row">
+            <span>Envío estándar:</span>
+            <span class="text-orange">Gratis</span>
+          </div>
+          <hr class="navy-divider" />
+          <div class="summary-total">
+            <span>Total a pagar:</span>
+            <strong id="summary-total" class="text-orange">$0.00</strong>
+          </div>
+
+          <button id="btn-checkout" class="btn-checkout">
+            Continuar compra
+          </button>
+
+          <div id="checkout-message" class="checkout-message" hidden></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ESCENARIO 3: PRODUCTO EDITABLE (PRECIO/STOCK) + ASISTENTE IA
+    ========================================================== -->
+    <section id="escenario-3" class="scenario">
+      <div class="section-header">
+        <h2>Panel de <span class="text-orange">Inventario</span></h2>
+        <p>Edita el precio y el stock disponible en tiempo real. Los cambios se sincronizan con la tienda.</p>
+      </div>
+
+      <div class="inventory-layout">
+        <div class="card inventory-card">
+          <div class="inventory-selector-row">
+            <label for="inventory-product-select"><strong>Seleccionar producto a gestionar:</strong></label>
+            <select id="inventory-product-select" class="select-input"></select>
+          </div>
+
+          <div class="inventory-grid">
+            <div class="inventory-preview">
+              <div id="inventory-illustration" class="mini-illustration"></div>
+              <div>
+                <span id="inventory-category" class="tag-navy">Categoría</span>
+                <h3 id="inventory-name" class="navy-title">Producto</h3>
+                <p id="inventory-status-text" class="status-pill"></p>
+              </div>
+            </div>
+
+            <form id="inventory-form" class="inventory-form">
+              <div class="form-group">
+                <label for="edit-price">Precio unitario ($ USD)</label>
+                <input type="number" id="edit-price" step="0.01" min="0.01" required />
+              </div>
+
+              <div class="form-group">
+                <label for="edit-stock">Stock disponible (unidades)</label>
+                <input type="number" id="edit-stock" step="1" min="0" required />
+              </div>
+
+              <button type="submit" class="btn-navy">Guardar Cambios</button>
+              <span id="inventory-feedback" class="feedback-text text-orange"></span>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Asistente Inteligente en la esquina inferior derecha -->
+      <div id="stock-assistant" class="stock-assistant">
+        <div class="assistant-header" id="assistant-toggle">
+          <div class="assistant-title">
+            <span class="assistant-dot"></span>
+            <span>Asistente <strong class="text-orange">Stock IA</strong></span>
+          </div>
+          <button type="button" id="assistant-min-btn" class="assistant-min-btn" aria-label="Minimizar asistente">−</button>
+        </div>
+
+        <div id="assistant-body" class="assistant-body">
+          <div id="assistant-messages" class="assistant-messages"></div>
+
+          <div class="assistant-quick-actions">
+            <button type="button" class="quick-chip" data-prompt="reorden">Punto de reorden</button>
+            <button type="button" class="quick-chip" data-prompt="precio">Sugerencia de precio</button>
+          </div>
+
+          <form id="assistant-form" class="assistant-form">
+            <input
+              type="text"
+              id="assistant-input"
+              placeholder="Consulta sobre el stock..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn-send">Enviar</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
